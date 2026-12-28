@@ -9,7 +9,11 @@ technoRouteur.get("/", async (req, res) => {
 
     if (data.length === 0) {
       return res.status(404).json({
-        message: "Aucune technologie trouvée",
+        success: false,
+        error: {
+          code: 404,
+          message: "Aucune technologie trouvée",
+        },
       });
     }
 
@@ -19,7 +23,11 @@ technoRouteur.get("/", async (req, res) => {
     });
   } catch (error) {
     return res.status(500).json({
-      message: "Erreur serveur",
+      success: false,
+      error: {
+        code: 500,
+        message: "Erreur serveur",
+      },
     });
   }
 });
