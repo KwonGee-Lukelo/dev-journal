@@ -54,6 +54,7 @@ DevJournal/
 │   ├── package.json               # Configuration du projet Node.js et dépendances (express, mysql2/pg, dotenv, cors)
 │   ├── app.js                     # Configuration Express (middlewares, montage des routes, gestion des erreurs)
 │   └── server.js                  # Point d'entrée du serveur HTTP (initialisation BDD et écoute du port)
+│    └── test-db.js                # Fichier de test avec la BDD
 │
 └── frontend/
     ├── assets/
