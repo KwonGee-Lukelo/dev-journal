@@ -16,3 +16,13 @@ export async function createTechnologie(nom, type) {
 
   return result.rows;
 }
+
+//Verifier l'unicité du nom de la technologie
+export async function checkNameTechno(nom) {
+  const result = await pool.query(
+    "SELECT * FROM TECHNOLOGIE WHERE LOWER(nom) = LOWER($1)",
+    [nom],
+  );
+
+  return result.rows;
+}
