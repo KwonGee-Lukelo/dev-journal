@@ -1,5 +1,6 @@
 import {
   createTechnoService,
+  deleteTechnoService,
   getAllTechnoService,
   getTechnoByIdService,
   updateTechnoService,
@@ -92,6 +93,30 @@ export const updateTechnoController = async (req, res) => {
     });
   } catch (error) {
     console.log("Erreur de modification d'une Technologie", error);
+    return res.status(500).json({
+      success: false,
+      error: {
+        code: 500,
+        message: "Erreur serveur",
+      },
+    });
+  }
+};
+
+export const deleteTechnoController = async (req, res) => {
+  try {
+    const id = parseInt(req.params.id, 10);
+
+    const resultRequest = await deleteTechnoService(id);
+
+    return res.status(200).json({
+      success: true,
+      message: "Technologie supprimée",
+      data: resultRequest,
+    });
+  } catch (error) {
+    console.log("Erreur de suppression d'une Technologie", error);
+
     return res.status(500).json({
       success: false,
       error: {
