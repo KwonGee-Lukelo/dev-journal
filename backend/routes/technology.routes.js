@@ -1,5 +1,6 @@
 import express from "express";
 import {
+  checkIdTechnoExist,
   checkIfInputExist,
   checkNameTechnoExist,
 } from "../middlewares/validateTechnology.middleware.js";
@@ -7,6 +8,8 @@ import {
 import {
   createTechnoController,
   getAllTechnoController,
+  getTechnoByIdController,
+  updateTechnoController,
 } from "../controllers/technology.controller.js";
 
 const technoRouteur = express.Router();
@@ -21,5 +24,11 @@ technoRouteur.post(
   checkNameTechnoExist,
   createTechnoController,
 );
+
+//Récuperer une technologie par son id
+technoRouteur.get("/:id", checkIdTechnoExist, getTechnoByIdController);
+
+//Modifier une technologie
+technoRouteur.put("/:id", checkIdTechnoExist, updateTechnoController);
 
 export { technoRouteur };
