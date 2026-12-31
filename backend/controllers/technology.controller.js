@@ -1,6 +1,8 @@
 import {
   createTechnoService,
   getAllTechnoService,
+  getTechnoByIdService,
+  updateTechnoService,
 } from "../services/technology.service.js";
 
 export const createTechnoController = async (req, res) => {
@@ -45,6 +47,51 @@ export const getAllTechnoController = async (req, res) => {
       data: data,
     });
   } catch (error) {
+    return res.status(500).json({
+      success: false,
+      error: {
+        code: 500,
+        message: "Erreur serveur",
+      },
+    });
+  }
+};
+
+export const getTechnoByIdController = async (req, res) => {
+  try {
+    const id = parseInt(req.params.id, 10);
+
+    const resultRequest = await getTechnoByIdService(id);
+
+    return res.status(200).json({
+      success: true,
+      data: resultRequest,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      error: {
+        code: 500,
+        message: "Erreur serveur",
+      },
+    });
+  }
+};
+
+export const updateTechnoController = async (req, res) => {
+  try {
+    const id = parseInt(req.params.id, 10);
+    const { nom, type } = req.body;
+
+    const resultRequest = await updateTechnoService(id, nom, type);
+
+    return res.status(200).json({
+      success: true,
+      message: "Technologie modifiée",
+      data: resultRequest,
+    });
+  } catch (error) {
+    console.log("Erreur de modification d'une Technologie", error);
     return res.status(500).json({
       success: false,
       error: {
