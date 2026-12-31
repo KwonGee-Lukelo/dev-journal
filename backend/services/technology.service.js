@@ -1,5 +1,9 @@
-import pool from "../config/db.js";
-import { createTechnologie, getAllTechnologies } from "../db/technology.db.js";
+import {
+  createTechnologie,
+  getAllTechnologies,
+  getTechnologieById,
+  updateTechnologie,
+} from "../db/technology.db.js";
 
 export async function createTechnoService(nom, type) {
   const nomClean = nom.trim();
@@ -11,5 +15,18 @@ export async function createTechnoService(nom, type) {
 
 export async function getAllTechnoService() {
   const result = await getAllTechnologies();
+  return result;
+}
+
+export async function getTechnoByIdService(id) {
+  const result = await getTechnologieById(id);
+  return result;
+}
+
+export async function updateTechnoService(id, nom, type) {
+  const nomClean = nom.trim();
+  const typeClean = type.trim();
+
+  const result = await updateTechnologie(id, nomClean, typeClean);
   return result;
 }
