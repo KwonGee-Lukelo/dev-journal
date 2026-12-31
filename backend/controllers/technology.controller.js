@@ -1,13 +1,12 @@
-import { createTechnologie } from "../db/technology.db.js";
-import { getAllTechnologies } from "../db/technology.db.js";
+import {
+  createTechnoService,
+  getAllTechnoService,
+} from "../services/technology.service.js";
 
 export const createTechnoController = async (req, res) => {
   try {
     const { nomTechno, typeTechno } = req.body;
-    let newTechnologie = await createTechnologie(
-      nomTechno.trim(),
-      typeTechno.trim(),
-    );
+    let newTechnologie = await createTechnoService(nomTechno, typeTechno);
 
     return res.status(201).json({
       success: true,
@@ -29,7 +28,7 @@ export const createTechnoController = async (req, res) => {
 
 export const getAllTechnoController = async (req, res) => {
   try {
-    const data = await getAllTechnologies();
+    const data = await getAllTechnoService();
 
     if (data.length === 0) {
       return res.status(404).json({
