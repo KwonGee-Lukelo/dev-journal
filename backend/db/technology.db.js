@@ -55,3 +55,13 @@ export async function updateTechnologie(id, nom, type) {
 
   return result.rows[0];
 }
+
+//Supprimer techno
+export async function deleteTechnologie(id) {
+  const result = await pool.query(
+    "DELETE FROM TECHNOLOGIE WHERE id_techno = $1",
+    [id],
+  );
+
+  return result.rows[0];
+}
