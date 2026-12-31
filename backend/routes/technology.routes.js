@@ -7,6 +7,7 @@ import {
 
 import {
   createTechnoController,
+  deleteTechnoController,
   getAllTechnoController,
   getTechnoByIdController,
   updateTechnoController,
@@ -17,6 +18,9 @@ const technoRouteur = express.Router();
 //Lister les technologies
 technoRouteur.get("/", getAllTechnoController);
 
+//Récuperer une technologie par son id
+technoRouteur.get("/:id", checkIdTechnoExist, getTechnoByIdController);
+
 //Créer une technologie
 technoRouteur.post(
   "/",
@@ -25,10 +29,10 @@ technoRouteur.post(
   createTechnoController,
 );
 
-//Récuperer une technologie par son id
-technoRouteur.get("/:id", checkIdTechnoExist, getTechnoByIdController);
-
 //Modifier une technologie
 technoRouteur.put("/:id", checkIdTechnoExist, updateTechnoController);
+
+//Supprimer une technologie
+technoRouteur.delete("/:id", checkIdTechnoExist, deleteTechnoController);
 
 export { technoRouteur };
