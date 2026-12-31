@@ -1,5 +1,9 @@
-import { checkNameTechno } from "../db/technology.db.js";
+import {
+  checkIdTechnologie,
+  checkNameTechnologie,
+} from "../db/technology.db.js";
 
+//Verifier si les champs (nom et type) sont vide
 export function checkIfInputExist(req, res, next) {
   const { nomTechno, typeTechno } = req.body;
 
@@ -15,6 +19,7 @@ export function checkIfInputExist(req, res, next) {
   next();
 }
 
+//Verifier si le nom de la technologie existe déjà dans la bdd
 export async function checkNameTechnoExist(req, res, next) {
   try {
     const { nomTechno } = req.body;
@@ -23,7 +28,7 @@ export async function checkNameTechnoExist(req, res, next) {
 
     /*On verifie si nomTechno en parametre existe déjà dans la bdd en appelant 
     la fonction checkNameTechno */
-    const resultRequest = await checkNameTechno(nomClean);
+    const resultRequest = await checkNameTechnologie(nomClean);
 
     /*On verifie la longueur du tableau resultRequest pour determiner s'il contient 
     une technologie et si c'est le cas on renvoie un message d'erreur. 
@@ -34,6 +39,37 @@ export async function checkNameTechnoExist(req, res, next) {
         error: {
           code: 409,
           message: "Le nom de cette technologie existe déjà",
+        },
+      });
+    }
+
+    next();
+  } catch (error) {
+    console.log("Erreur de verification du nom de la technologie", error);
+
+    return res.status(500).json({
+      success: false,
+      error: {
+        code: 500,
+        message: "Erreur serveur",
+      },
+    });
+  }
+}
+
+//Verifier si l'id recuperer sur l'url existe dans la base des données
+export async function checkIdTechnoExist(req, res, next) {
+  try {
+    const id = parseInt(req.params.id, 10);
+
+    const resultRequest = await checkIdTechnologie(id);
+
+    if (!resultRequest) {
+      return res.status(404).json({
+        success: false,
+        error: {
+          code: 404,
+          message: "Cette technologie n'existe pas",
         },
       });
     }
