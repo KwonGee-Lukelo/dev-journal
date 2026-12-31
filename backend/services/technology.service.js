@@ -1,5 +1,6 @@
 import {
   createTechnologie,
+  deleteTechnologie,
   getAllTechnologies,
   getTechnologieById,
   updateTechnologie,
@@ -28,5 +29,12 @@ export async function updateTechnoService(id, nom, type) {
   const typeClean = type.trim();
 
   const result = await updateTechnologie(id, nomClean, typeClean);
+  return result;
+}
+
+export async function deleteTechnoService(id) {
+  const dataId = id;
+
+  const result = await deleteTechnologie(dataId);
   return result;
 }
