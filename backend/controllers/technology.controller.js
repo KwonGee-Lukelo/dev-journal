@@ -8,8 +8,8 @@ import {
 
 export const createTechnoController = async (req, res) => {
   try {
-    const { nomTechno, typeTechno } = req.body;
-    let newTechnologie = await createTechnoService(nomTechno, typeTechno);
+    const { nom, type } = req.body;
+    let newTechnologie = await createTechnoService(nom, type);
 
     return res.status(201).json({
       success: true,

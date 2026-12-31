@@ -5,9 +5,9 @@ import {
 
 //Verifier si les champs (nom et type) sont vide
 export function checkIfInputExist(req, res, next) {
-  const { nomTechno, typeTechno } = req.body;
+  const { nom, type } = req.body;
 
-  if (!nomTechno?.trim() || !typeTechno?.trim()) {
+  if (!nom?.trim() || !type?.trim()) {
     return res.status(400).json({
       success: false,
       error: {
@@ -22,8 +22,8 @@ export function checkIfInputExist(req, res, next) {
 //Verifier si le nom de la technologie existe déjà dans la bdd
 export async function checkNameTechnoExist(req, res, next) {
   try {
-    const { nomTechno } = req.body;
-    const nomClean = nomTechno?.trim(); /* Le ? veut dire si nomTechno n'existe 
+    const { nom } = req.body;
+    const nomClean = nom?.trim(); /* Le ? veut dire si nomTechno n'existe 
       pas ne plante pas met juste undefined dans nomClean */
 
     /*On verifie si nomTechno en parametre existe déjà dans la bdd en appelant 
